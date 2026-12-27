@@ -15,7 +15,7 @@ Apply these yourself. The captain does not name a skill.
 
 ## Authority
 
-Self-merge is off (fleet ADR 0003). Open the pull request against `main` and leave it for the captain to merge.
+Self-merge is off (fleet ADR 0003). Open the pull request against `main` and leave it until Vraj asks to land it. When Vraj asks to land a PR or stack, including through `/land`, that request is the merge approval for those PRs. Merge bottom-up once required checks pass, an independent reviewer approves the current patch, and conflicts and review threads are resolved. A readiness check or a handoff from `/ship` stops before merge.
 
 ## Verify command
 
@@ -29,7 +29,7 @@ Run it from the repo root and read the transcript before a change counts as done
 - One cargo workspace (`crates/mdp-core`, `crates/mdp`) and one binary, `mdp`. OS code stays in `crates/mdp/src/platform`. `mdp-core` is platform-free.
 - One peer loop: `run::serve` in `crates/mdp/src/run.rs`.
 - One skill home: `.agents/skills/verify-mdp`. `.cursor/skills/verify-mdp` and `.claude/skills/verify-mdp` are symlinks to it.
-- Self-merge is off (fleet ADR 0003). Open the pull request against `main` and leave it.
+- Self-merge is off (fleet ADR 0003). Open the pull request against `main` and follow [Authority](#authority) for merging.
 - Do not recreate `CONTEXT/progress.md`.
 
 ## Enforced by
@@ -77,7 +77,7 @@ Frontier models (Opus 5.6, Sonnet 5.6, Gemini 4 Neon, DeepSeek V4.1 Flash 1214, 
 - Swarms and parallel subagents are allowed when the user has authorized them. Give each worker a bounded task, exclusive ownership of its edits, an acceptance test and evidence to return. The lead integrates the result and re-runs verification.
 - Use the direct subscriptions: Claude, Google AI Pro, OpenCode Go, Devin Pro and xAI.
 - Delivery follows `ship` v5.2.0 and `land` v2.1.0 from vraj-ai/skills. Work on a named branch and open the pull request ready for review, never as a draft. `land` drives it to merge-ready.
-- Never push to `main`. Never merge, and never arm auto-merge. Merging needs the owner's explicit yes.
+- Never push to `main` or arm auto-merge. Merge only as [Authority](#authority) allows.
 - Never commit secrets, tokens, cookies or `.env` files.
 - Verification stays mandatory: run `.agents/skills/verify-mdp/verify-mdp`. Keep the evidence with the PR.
 - Every hard safety rule and PR quality standard elsewhere in this file still applies. Frontier capability widens scope; it does not relax a rule.
